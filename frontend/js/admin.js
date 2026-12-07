@@ -6,7 +6,8 @@ const adminState = {
   deleteId: null,
 };
 
-const formatMoney = (v) => `$${Number(v).toFixed(2)}`;
+const formatMoney = (v) =>
+  `$${Number(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
 function showToast(msg) {
   const container = document.getElementById('toast-container');
@@ -99,6 +100,20 @@ async function loadStats() {
           )
           .join('')
       : '<span style="color:var(--text-muted);">All products are well stocked.</span>';
+
+    const recentEl = document.getElementById('recent-products-list');
+    recentEl.innerHTML = stats.recent_products.length
+      ? stats.recent_products
+          .map(
+            (p) => `
+        <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:8px; border-bottom:1px solid var(--border);">
+          <span style="font-weight:500;">${p.name}</span>
+          <span style="font-weight:700; color:var(--red);">${formatMoney(p.discount_price ?? p.price)}</span>
+        </div>
+      `
+          )
+          .join('')
+      : '<span style="color:var(--text-muted);">No recent products.</span>';
 
     const catSelect = document.getElementById('admin-category-filter');
     const currentVal = catSelect.value;

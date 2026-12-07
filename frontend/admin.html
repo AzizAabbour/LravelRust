@@ -55,11 +55,13 @@
     <main class="main-content">
       <div class="topbar">
         <div>
+          <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:4px;">Home &rsaquo; Dashboard</div>
           <h1>Product &amp; Inventory Dashboard</h1>
           <p>Manage your REDORA catalog, pricing, and stock levels</p>
         </div>
-        <div style="display:flex; gap:10px;">
-          <a href="/" class="btn btn-outline">Storefront</a>
+        <div class="topbar-meta">
+          <div class="store-pill"><i data-lucide="store" style="width:15px;height:15px;color:var(--red);"></i> REDORA Store</div>
+          <div class="avatar-circle" title="Admin">AD</div>
           <button class="btn btn-primary" id="add-product-btn">
             <i data-lucide="plus"></i> Add Product
           </button>
@@ -94,10 +96,17 @@
           <h3>Low Stock Alerts</h3>
           <div id="low-stock-list" style="display:flex; flex-direction:column; gap:10px; font-size:0.86rem;"></div>
         </div>
+        <div class="panel">
+          <h3>Recent Products</h3>
+          <div id="recent-products-list" style="display:flex; flex-direction:column; gap:10px; font-size:0.86rem;"></div>
+        </div>
       </div>
 
       <div class="toolbar">
-        <input type="text" id="admin-search" class="input" placeholder="Search products..." style="min-width:260px;" />
+        <div class="search-wrap">
+          <i data-lucide="search"></i>
+          <input type="text" id="admin-search" class="input" placeholder="Search products by name, description, or category..." />
+        </div>
         <select id="admin-category-filter" class="select">
           <option value="All">All Categories</option>
         </select>
