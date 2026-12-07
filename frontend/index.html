@@ -3,39 +3,40 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>REDORA — Modern Essentials &amp; Tech Store</title>
+  <title>REDORA — The Right Fit for the Occasion</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/styles.css" />
-  <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
-  <header class="navbar">
+  <!-- Editorial Top Navigation -->
+  <header class="navbar" id="navbar">
     <div class="container nav-inner">
+      <nav class="nav-links">
+        <a href="#favorites">Our Collection</a>
+        <a href="#catalog">Shop</a>
+        <a href="#special-day">Special Day</a>
+      </nav>
+
       <a href="/" class="brand">
         <span class="brand-mark">R</span>
         <span>REDORA</span>
       </a>
 
-      <nav class="nav-links">
-        <a href="#featured">Featured</a>
-        <a href="#catalog">Catalog</a>
-        <a href="#best-sellers">Best Sellers</a>
-        <a href="#offers">Special Offers</a>
-        <a href="/admin">Admin</a>
-      </nav>
-
       <div class="nav-actions">
         <div class="search-box">
-          <i data-lucide="search"></i>
-          <input type="text" id="global-search" placeholder="Search REDORA..." />
+          <!-- Radix MagnifyingGlassIcon -->
+          <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M10 6.5C10 8.433 8.433 10 6.5 10C4.567 10 3 8.433 3 6.5C3 4.567 4.567 3 6.5 3C8.433 3 10 4.567 10 6.5ZM9.30884 10.0159C8.53901 10.6318 7.56251 11 6.5 11C4.01472 11 2 8.98528 2 6.5C2 4.01472 4.01472 2 6.5 2C8.98528 2 11 4.01472 11 6.5C11 7.56251 10.6318 8.53901 10.0159 9.30884L12.8536 12.1464C13.0488 12.3417 13.0488 12.6583 12.8536 12.8536C12.6583 13.0488 12.3417 13.0488 12.1464 12.8536L9.30884 10.0159Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"/></svg>
+          <input type="text" id="global-search" placeholder="Search..." />
         </div>
         <a href="/admin" class="icon-btn" title="Admin Dashboard">
-          <i data-lucide="shield"></i>
+          <!-- Radix GearIcon -->
+          <svg width="16" height="16" viewBox="0 0 15 15" fill="none"><path d="M7.07 0.5H7.93L8.27 2.24C8.73 2.36 9.17 2.54 9.57 2.78L11.04 1.79L11.65 2.4L10.66 3.87C10.9 4.27 11.08 4.71 11.2 5.17L12.94 5.51V6.37L11.2 6.71C11.08 7.17 10.9 7.61 10.66 8.01L11.65 9.48L11.04 10.09L9.57 9.1C9.17 9.34 8.73 9.52 8.27 9.64L7.93 11.38H7.07L6.73 9.64C6.27 9.52 5.83 9.34 5.43 9.1L3.96 10.09L3.35 9.48L4.34 8.01C4.1 7.61 3.92 7.17 3.8 6.71L2.06 6.37V5.51L3.8 5.17C3.92 4.71 4.1 4.27 4.34 3.87L3.35 2.4L3.96 1.79L5.43 2.78C5.83 2.54 6.27 2.36 6.73 2.24L7.07 0.5ZM7.5 8C8.32843 8 9 7.32843 9 6.5C9 5.67157 8.32843 5 7.5 5C6.67157 5 6 5.67157 6 6.5C6 7.32843 6.67157 8 7.5 8Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" transform="translate(0 1)"/></svg>
         </a>
-        <button class="icon-btn" id="open-cart-btn" title="Shopping Cart">
-          <i data-lucide="shopping-bag"></i>
+        <button class="icon-btn" id="open-cart-btn" title="My Cart">
+          <!-- Radix BackpackIcon -->
+          <svg width="16" height="16" viewBox="0 0 15 15" fill="none"><path d="M5.5 2C5.22386 2 5 2.22386 5 2.5V3H10V2.5C10 2.22386 9.77614 2 9.5 2H5.5ZM4 3V2.5C4 1.67157 4.67157 1 5.5 1H9.5C10.3284 1 11 1.67157 11 2.5V3H12.5C13.3284 3 14 3.67157 14 4.5V12.5C14 13.3284 13.3284 14 12.5 14H2.5C1.67157 14 1 13.3284 1 12.5V4.5C1 3.67157 1.67157 3 2.5 3H4ZM2.5 4C2.22386 4 2 4.22386 2 4.5V12.5C2 12.7761 2.22386 13 2.5 13H12.5C12.7761 13 13 12.7761 13 12.5V4.5C13 4.22386 12.7761 4 12.5 4H2.5Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"/></svg>
           <span class="cart-badge" id="cart-count">0</span>
         </button>
       </div>
@@ -43,109 +44,107 @@
   </header>
 
   <main>
-    <section class="hero">
-      <div class="container">
-        <div class="hero-card">
-          <div>
-            <span class="hero-tag">New Season Collection 2026</span>
-            <h1>Precision Craft.<br />Everyday Performance.</h1>
-            <p>Discover curated audio, wearables, workspace gear, and lifestyle essentials engineered for modern living.</p>
-            <div class="hero-actions">
-              <a href="#catalog" class="btn btn-primary">Shop Collection</a>
-              <a href="#offers" class="btn btn-white">View Special Offers</a>
-            </div>
-          </div>
-          <div class="hero-visual">
-            <div class="hero-stat">
-              <strong id="hero-total-products">12+</strong>
-              <span>Curated Products</span>
-            </div>
-            <div class="hero-stat">
-              <strong>24h</strong>
-              <span>Express Dispatch</span>
-            </div>
-            <div class="hero-stat">
-              <strong>2-Year</strong>
-              <span>REDORA Warranty</span>
-            </div>
-            <div class="hero-stat">
-              <strong>100%</strong>
-              <span>Pure Rust Backend</span>
-            </div>
-          </div>
+    <!-- Full-Bleed Editorial Hero -->
+    <section class="hero-editorial">
+      <div class="hero-bg-glow"></div>
+      <div class="container hero-content">
+        <span class="hero-eyebrow animate-fade-up">REDORA 2026 COLLECTION</span>
+        <h1 class="animate-fade-up delay-1">The right fit<br />for the Occasion</h1>
+        <p class="animate-fade-up delay-2">
+          Dream of your perfect setup and we will have it ready at your front door. Literally.
+        </p>
+        <div class="hero-cta animate-fade-up delay-3">
+          <a href="#catalog" class="btn-pill-outline">Shop Now</a>
         </div>
       </div>
     </section>
 
-    <section class="section" id="featured">
+    <!-- Our Favorites Strip -->
+    <section class="section-white" id="favorites">
       <div class="container">
-        <div class="section-header">
-          <div>
-            <h2 class="section-title">Featured Products</h2>
-            <p class="section-subtitle">Handpicked flagship essentials from REDORA</p>
+        <div class="favorites-layout reveal">
+          <div class="favorites-intro">
+            <h2>Our favorites</h2>
+            <p>Hand-picked products to best fit everyone's top tier lifestyle experience.</p>
+            <a href="#catalog" class="link-red">See All &rarr;</a>
           </div>
+          <div class="favorites-grid" id="featured-grid"></div>
         </div>
-        <div class="product-grid" id="featured-grid"></div>
       </div>
     </section>
 
-    <section class="section" id="catalog">
+    <!-- Editorial Crimson Banner ("Special Day") -->
+    <section class="editorial-banner reveal" id="special-day">
+      <div class="container editorial-grid">
+        <div class="editorial-text">
+          <span class="editorial-tag">We have you covered</span>
+          <h2>Limited Drops<br />Special Day</h2>
+          <p>Exclusive seasonal savings on our flagship audio, wearables, and workspace essentials.</p>
+          <a href="#catalog" class="btn-pill-outline">Shop Now</a>
+        </div>
+        <div class="editorial-cards" id="offers-grid"></div>
+      </div>
+    </section>
+
+    <!-- Trust Bar -->
+    <section class="trust-bar reveal">
+      <div class="container trust-inner">
+        <div class="trust-item">
+          <!-- Radix RocketIcon -->
+          <svg width="24" height="24" viewBox="0 0 15 15" fill="none"><path d="M12.8536 2.14645C13.0488 2.34171 13.0488 2.65829 12.8536 2.85355L6.85355 8.85355C6.65829 9.04882 6.34171 9.04882 6.14645 8.85355C5.95118 8.65829 5.95118 8.34171 6.14645 8.14645L12.1464 2.14645C12.3417 1.95118 12.6583 1.95118 12.8536 2.14645Z" fill="currentColor"/><path d="M2 8.5C2 5.46243 4.46243 3 7.5 3H9V4H7.5C5.01472 4 3 6.01472 3 8.5V10.5C3 11.3284 3.67157 12 4.5 12H6.5C8.98528 12 11 9.98528 11 7.5V6H12V7.5C12 10.5376 9.53757 13 6.5 13H4.5C3.11929 13 2 11.8807 2 10.5V8.5Z" fill="currentColor"/></svg>
+          <div>
+            <strong>Free shipping</strong>
+            <span>On orders over 990 DH</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <!-- Radix CubeIcon -->
+          <svg width="24" height="24" viewBox="0 0 15 15" fill="none"><path d="M7.21319 0.561627C7.39299 0.46481 7.60701 0.46481 7.78681 0.561627L13.7868 3.79239C13.9182 3.86314 14 4.00028 14 4.14954V10.8505C14 10.9997 13.9182 11.1369 13.7868 11.2076L7.78681 14.4384C7.60701 14.5352 7.39299 14.5352 7.21319 14.4384L1.21319 11.2076C1.08178 11.1369 1 10.9997 1 10.8505V4.14954C1 4.00028 1.08178 3.86314 1.21319 3.79239L7.21319 0.561627ZM2 4.82112V10.6054L7 13.2977V7.51343L2 4.82112ZM8 7.51343V13.2977L13 10.6054V4.82112L8 7.51343ZM7.5 1.56372L2.54845 4.22994L7.5 6.89616L12.4515 4.22994L7.5 1.56372Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"/></svg>
+          <div>
+            <strong>30 Day return</strong>
+            <span>Hassle-free returns</span>
+          </div>
+        </div>
+        <div class="trust-actions">
+          <a href="#catalog" class="btn-pill-dark">Explore Catalog</a>
+          <a href="#newsletter" class="link-dark">Join Club</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Interactive Catalog -->
+    <section class="section-catalog reveal" id="catalog">
       <div class="container">
         <div class="section-header">
           <div>
             <h2 class="section-title">Shop All Products</h2>
-            <p class="section-subtitle">Browse our live SQLite-backed catalog</p>
+            <p class="section-subtitle">Live SQLite catalog powered by Rust &amp; Axum</p>
           </div>
-          <div class="catalog-controls">
-            <select id="sort-select" class="select-input">
-              <option value="newest">Sort: Latest</option>
-              <option value="price_asc">Price: Low to High</option>
-              <option value="price_desc">Price: High to Low</option>
-              <option value="name_asc">Name: A to Z</option>
-            </select>
-          </div>
+          <select id="sort-select" class="select-input">
+            <option value="newest">Sort: Latest</option>
+            <option value="price_asc">Price: Low to High</option>
+            <option value="price_desc">Price: High to Low</option>
+            <option value="name_asc">Name: A to Z</option>
+          </select>
         </div>
 
-        <div class="category-pills" id="category-pills" style="margin-bottom: 24px;"></div>
+        <div class="category-pills" id="category-pills"></div>
         <div class="product-grid" id="catalog-grid"></div>
         <div class="pagination" id="pagination"></div>
       </div>
     </section>
 
-    <section class="section" id="best-sellers">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <h2 class="section-title">Best Sellers</h2>
-            <p class="section-subtitle">Most loved by the REDORA community</p>
-          </div>
-        </div>
-        <div class="product-grid" id="bestsellers-grid"></div>
-      </div>
-    </section>
-
-    <section class="section" id="offers">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <h2 class="section-title">Special Offers</h2>
-            <p class="section-subtitle">Limited-time savings on select gear</p>
-          </div>
-        </div>
-        <div class="product-grid" id="offers-grid"></div>
-      </div>
-    </section>
-
-    <section class="section">
+    <!-- Newsletter -->
+    <section class="section-newsletter reveal" id="newsletter">
       <div class="container">
         <div class="newsletter-box">
           <div>
             <h2 class="section-title">Join the REDORA Club</h2>
-            <p class="section-subtitle">Get early access to product drops, exclusive offers, and design stories.</p>
+            <p class="section-subtitle">Early access to drops, private offers, and design stories.</p>
           </div>
           <form class="newsletter-form" id="newsletter-form">
             <input type="email" id="newsletter-email" placeholder="Enter your email address" required />
-            <button type="submit" class="btn btn-primary">Subscribe</button>
+            <button type="submit" class="btn-primary-solid">Subscribe</button>
           </form>
         </div>
       </div>
@@ -153,40 +152,12 @@
   </main>
 
   <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <a href="/" class="brand" style="color: #FFFFFF; margin-bottom: 12px;">
-            <span class="brand-mark">R</span>
-            <span>REDORA</span>
-          </a>
-          <p style="font-size: 0.88rem; color: #A3A3A3; max-width: 280px;">
-            Modern e-commerce storefront powered by Rust, Axum, SQLx, and SQLite.
-          </p>
-        </div>
-        <div>
-          <h4>Shop</h4>
-          <a href="#featured">Featured</a>
-          <a href="#catalog">All Products</a>
-          <a href="#best-sellers">Best Sellers</a>
-          <a href="#offers">Special Offers</a>
-        </div>
-        <div>
-          <h4>Management</h4>
-          <a href="/admin">Admin Dashboard</a>
-          <a href="/api/products" target="_blank">Products API</a>
-          <a href="/api/stats" target="_blank">Stats API</a>
-        </div>
-        <div>
-          <h4>Support</h4>
-          <a href="#catalog">Shipping &amp; Returns</a>
-          <a href="#catalog">2-Year Warranty</a>
-          <a href="#newsletter-form">Newsletter</a>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span>&copy; 2026 REDORA. All rights reserved.</span>
-        <span>Built with Pure Rust &amp; Axum</span>
+    <div class="container footer-bottom">
+      <span>&copy; 2026 REDORA. Crafted with Pure Rust &amp; Axum.</span>
+      <div style="display:flex; gap:20px;">
+        <a href="#favorites">Collection</a>
+        <a href="#catalog">Shop</a>
+        <a href="/admin">Admin</a>
       </div>
     </div>
   </footer>
@@ -196,15 +167,18 @@
     <div class="drawer">
       <div class="drawer-header">
         <h3>Your Cart</h3>
-        <button class="icon-btn" id="close-cart-btn"><i data-lucide="x"></i></button>
+        <button class="icon-btn" id="close-cart-btn">
+          <!-- Radix Cross2Icon -->
+          <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M11.7816 4.03157C12.0062 3.80702 12.0062 3.44295 11.7816 3.2184C11.5571 2.99385 11.193 2.99385 10.9685 3.2184L7.50005 6.68682L4.03164 3.2184C3.80708 2.99385 3.44301 2.99385 3.21846 3.2184C2.99391 3.44295 2.99391 3.80702 3.21846 4.03157L6.68688 7.49999L3.21846 10.9684C2.99391 11.193 2.99391 11.557 3.21846 11.7816C3.44301 12.0061 3.80708 12.0061 4.03164 11.7816L7.50005 8.31316L10.9685 11.7816C11.193 12.0061 11.5571 12.0061 11.7816 11.7816C12.0062 11.557 12.0062 11.193 11.7816 10.9684L8.31322 7.49999L11.7816 4.03157Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"/></svg>
+        </button>
       </div>
       <div class="drawer-items" id="cart-items"></div>
       <div class="drawer-footer">
         <div style="display:flex; justify-content:space-between; font-weight:700; font-size:1.05rem; margin-bottom:14px;">
           <span>Subtotal</span>
-          <span id="cart-subtotal">$0.00</span>
+          <span id="cart-subtotal">0.00 DH</span>
         </div>
-        <button class="btn btn-primary" style="width:100%;" id="checkout-btn">Proceed to Checkout</button>
+        <button class="btn-primary-solid" style="width:100%;" id="checkout-btn">Proceed to Checkout</button>
       </div>
     </div>
   </div>
@@ -217,7 +191,6 @@
   </div>
 
   <div class="toast-container" id="toast-container"></div>
-
   <script src="/js/store.js"></script>
 </body>
 </html>

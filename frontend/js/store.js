@@ -10,7 +10,7 @@ const state = {
   productsCache: {},
 };
 
-const formatMoney = (val) => `$${Number(val).toFixed(2)}`;
+const formatMoney = (val) => `${Number(val).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} DH`;
 
 function showToast(message) {
   const container = document.getElementById('toast-container');
@@ -21,10 +21,35 @@ function showToast(message) {
   setTimeout(() => toast.remove(), 3200);
 }
 
-function stockBadge(qty) {
-  if (qty <= 0) return '<span class="stock-pill stock-out">Out of Stock</span>';
-  if (qty <= 10) return `<span class="stock-pill stock-low">Low Stock (${qty} left)</span>`;
-  return `<span class="stock-pill stock-in">In Stock (${qty})</span>`;
+function renderFavoriteCard(p) {
+  state.productsCache[p.id] = p;
+  const price = p.discount_price ?? p.price;
+  return `
+    <div class="fav-card" onclick="openQuickView('${p.id}')">
+      <img src="${p.image_url}" alt="${p.name}" loading="lazy" />
+      <div style="font-weight:600; font-size:0.9rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${p.name}</div>
+      <div class="fav-card-foot">
+        <span style="font-weight:700;">${formatMoney(price)}</span>
+        <button class="plus-btn" onclick="event.stopPropagation(); addToCart('${p.id}')" title="Add to cart">
+          <svg width="14" height="14" viewBox="0 0 15 15" fill="none"><path d="M8 2.75C8 2.47386 7.77614 2.25 7.5 2.25C7.22386 2.25 7 2.47386 7 2.75V7H2.75C2.47386 7 2.25 7.22386 2.25 7.5C2.25 7.77614 2.47386 8 2.75 8H7V12.25C7 12.5261 7.22386 12.75 7.5 12.75C7.77614 12.75 8 12.5261 8 12.25V8H12.25C12.5261 8 12.75 7.77614 12.75 7.5C12.75 7.22386 12.5261 7 12.25 7H8V2.75Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"/></svg>
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+function renderOfferMini(p) {
+  state.productsCache[p.id] = p;
+  const price = p.discount_price ?? p.price;
+  return `
+    <div class="offer-mini" onclick="openQuickView('${p.id}')">
+      <img src="${p.image_url}" alt="${p.name}" />
+      <div>
+        <div style="font-weight:700; font-size:0.9rem;">${p.name}</div>
+        <div style="font-size:0.84rem; opacity:0.9;">${formatMoney(price)} <span style="text-decoration:line-through; opacity:0.65;">${formatMoney(p.price)}</span></div>
+      </div>
+    </div>
+  `;
 }
 
 function renderProductCard(product) {
@@ -41,24 +66,17 @@ function renderProductCard(product) {
         <img src="${product.image_url}" alt="${product.name}" loading="lazy" />
         <div class="badge-row">
           ${hasDiscount ? `<span class="badge badge-red">-${discountPct}%</span>` : ''}
-          ${product.is_best_seller ? `<span class="badge badge-dark">Best Seller</span>` : ''}
         </div>
       </div>
       <div class="product-body">
         <div class="product-cat">${product.category}</div>
         <h3 class="product-title" onclick="openQuickView('${product.id}')">${product.name}</h3>
-        <p class="product-desc">${product.description}</p>
-        ${stockBadge(product.stock_quantity)}
         <div class="product-footer">
-          <div class="price-wrap">
+          <div>
             <span class="price-current">${formatMoney(effectivePrice)}</span>
             ${hasDiscount ? `<span class="price-old">${formatMoney(product.price)}</span>` : ''}
           </div>
-          <button
-            class="btn btn-primary btn-sm"
-            ${product.stock_quantity <= 0 ? 'disabled style="opacity:0.5;cursor:not-allowed;"' : ''}
-            onclick="addToCart('${product.id}')"
-          >
+          <button class="btn-primary-solid" ${product.stock_quantity <= 0 ? 'disabled style="opacity:0.5;"' : ''} onclick="addToCart('${product.id}')">
             Add
           </button>
         </div>
@@ -76,27 +94,22 @@ async function fetchProducts(params = {}) {
 
 async function loadSections() {
   try {
-    const [featured, bestSellers, offers, categories] = await Promise.all([
+    const [featured, offers, categories] = await Promise.all([
       fetchProducts({ featured: true, limit: 4 }),
-      fetchProducts({ best_seller: true, limit: 4 }),
       fetchProducts({ on_sale: true, limit: 4 }),
       fetch(`${API_BASE}/categories`).then((r) => r.json()),
     ]);
 
-    document.getElementById('featured-grid').innerHTML = featured.items.length
-      ? featured.items.map(renderProductCard).join('')
-      : '<div class="empty-state">No featured products yet.</div>';
+    document.getElementById('featured-grid').innerHTML = featured.items
+      .map(renderFavoriteCard)
+      .join('');
 
-    document.getElementById('bestsellers-grid').innerHTML = bestSellers.items.length
-      ? bestSellers.items.map(renderProductCard).join('')
-      : '<div class="empty-state">No best sellers yet.</div>';
-
-    document.getElementById('offers-grid').innerHTML = offers.items.length
-      ? offers.items.map(renderProductCard).join('')
-      : '<div class="empty-state">No special offers right now.</div>';
+    document.getElementById('offers-grid').innerHTML = offers.items
+      .map(renderOfferMini)
+      .join('');
 
     const pillsEl = document.getElementById('category-pills');
-    const allPills = [{ name: 'All', count: featured.total }, ...categories];
+    const allPills = [{ name: 'All' }, ...categories];
     pillsEl.innerHTML = allPills
       .map(
         (cat) => `
@@ -113,8 +126,6 @@ async function loadSections() {
 
 async function loadCatalog() {
   const grid = document.getElementById('catalog-grid');
-  grid.innerHTML = '<div class="empty-state">Loading products...</div>';
-
   try {
     const data = await fetchProducts({
       page: state.page,
@@ -124,31 +135,20 @@ async function loadCatalog() {
       sort: state.sort,
     });
 
-    document.getElementById('hero-total-products').textContent = `${data.total}+`;
+    grid.innerHTML = data.items.length
+      ? data.items.map(renderProductCard).join('')
+      : '<div class="empty-state">No products match your search or filter.</div>';
 
-    if (!data.items.length) {
-      grid.innerHTML = '<div class="empty-state">No products match your search or filter.</div>';
-    } else {
-      grid.innerHTML = data.items.map(renderProductCard).join('');
-    }
-
-    renderPagination(data.page, data.total_pages);
+    const el = document.getElementById('pagination');
+    el.innerHTML =
+      data.total_pages > 1
+        ? Array.from({ length: data.total_pages }, (_, i) => i + 1)
+            .map((i) => `<button class="pill ${i === data.page ? 'active' : ''}" onclick="goToPage(${i})">${i}</button>`)
+            .join('')
+        : '';
   } catch (err) {
-    grid.innerHTML = '<div class="empty-state">Failed to load catalog. Please try again.</div>';
+    grid.innerHTML = '<div class="empty-state">Failed to load catalog.</div>';
   }
-}
-
-function renderPagination(current, totalPages) {
-  const el = document.getElementById('pagination');
-  if (totalPages <= 1) {
-    el.innerHTML = '';
-    return;
-  }
-  let html = '';
-  for (let i = 1; i <= totalPages; i++) {
-    html += `<button class="pill ${i === current ? 'active' : ''}" onclick="goToPage(${i})">${i}</button>`;
-  }
-  el.innerHTML = html;
 }
 
 window.goToPage = (page) => {
@@ -170,59 +170,37 @@ window.openQuickView = (id) => {
   const p = state.productsCache[id];
   if (!p) return;
   const effectivePrice = p.discount_price ?? p.price;
-  const hasDiscount = p.discount_price !== null && p.discount_price < p.price;
-
   document.getElementById('product-modal-content').innerHTML = `
     <img src="${p.image_url}" alt="${p.name}" />
     <div class="modal-body">
       <div style="display:flex; justify-content:space-between; align-items:center;">
         <span class="product-cat">${p.category}</span>
-        <button class="icon-btn" onclick="closeQuickView()"><i data-lucide="x"></i></button>
+        <button class="icon-btn" style="color:var(--text); border-color:var(--border);" onclick="closeQuickView()">
+          <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M11.7816 4.03157C12.0062 3.80702 12.0062 3.44295 11.7816 3.2184C11.5571 2.99385 11.193 2.99385 10.9685 3.2184L7.50005 6.68682L4.03164 3.2184C3.80708 2.99385 3.44301 2.99385 3.21846 3.2184C2.99391 3.44295 2.99391 3.80702 3.21846 4.03157L6.68688 7.49999L3.21846 10.9684C2.99391 11.193 2.99391 11.557 3.21846 11.7816C3.44301 12.0061 3.80708 12.0061 4.03164 11.7816L7.50005 8.31316L10.9685 11.7816C11.193 12.0061 11.5571 12.0061 11.7816 11.7816C12.0062 11.557 12.0062 11.193 11.7816 10.9684L8.31322 7.49999L11.7816 4.03157Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"/></svg>
+        </button>
       </div>
-      <h2 style="font-size:1.35rem; font-weight:800;">${p.name}</h2>
-      <p style="color:var(--text-muted); font-size:0.92rem;">${p.description}</p>
-      ${stockBadge(p.stock_quantity)}
-      <div class="price-wrap" style="margin: 8px 0;">
-        <span class="price-current" style="font-size:1.4rem;">${formatMoney(effectivePrice)}</span>
-        ${hasDiscount ? `<span class="price-old">${formatMoney(p.price)}</span>` : ''}
-      </div>
-      <button
-        class="btn btn-primary"
-        ${p.stock_quantity <= 0 ? 'disabled' : ''}
-        onclick="addToCart('${p.id}'); closeQuickView();"
-      >
+      <h2 style="font-size:1.3rem; font-weight:700;">${p.name}</h2>
+      <p style="color:var(--text-muted); font-size:0.9rem;">${p.description}</p>
+      <div style="font-size:1.35rem; font-weight:800;">${formatMoney(effectivePrice)}</div>
+      <button class="btn-primary-solid" ${p.stock_quantity <= 0 ? 'disabled' : ''} onclick="addToCart('${p.id}'); closeQuickView();">
         Add to Cart
       </button>
     </div>
   `;
   document.getElementById('product-modal').classList.add('open');
-  lucide.createIcons();
 };
 
-window.closeQuickView = () => {
-  document.getElementById('product-modal').classList.remove('open');
-};
+window.closeQuickView = () => document.getElementById('product-modal').classList.remove('open');
 
 window.addToCart = (id) => {
   const p = state.productsCache[id];
   if (!p || p.stock_quantity <= 0) return;
-
   const existing = state.cart.find((item) => item.id === id);
   if (existing) {
-    if (existing.qty < p.stock_quantity) {
-      existing.qty += 1;
-    } else {
-      showToast('Maximum available stock reached');
-      return;
-    }
+    if (existing.qty < p.stock_quantity) existing.qty += 1;
+    else return showToast('Maximum available stock reached');
   } else {
-    state.cart.push({
-      id: p.id,
-      name: p.name,
-      price: p.discount_price ?? p.price,
-      image_url: p.image_url,
-      qty: 1,
-    });
+    state.cart.push({ id: p.id, name: p.name, price: p.discount_price ?? p.price, image_url: p.image_url, qty: 1 });
   }
   saveCart();
   showToast(`Added "${p.name}" to cart`);
@@ -232,9 +210,7 @@ window.updateCartQty = (id, delta) => {
   const item = state.cart.find((i) => i.id === id);
   if (!item) return;
   item.qty += delta;
-  if (item.qty <= 0) {
-    state.cart = state.cart.filter((i) => i.id !== id);
-  }
+  if (item.qty <= 0) state.cart = state.cart.filter((i) => i.id !== id);
   saveCart();
 };
 
@@ -248,46 +224,33 @@ function renderCart() {
   const subtotal = state.cart.reduce((sum, i) => sum + i.price * i.qty, 0);
   document.getElementById('cart-count').textContent = count;
   document.getElementById('cart-subtotal').textContent = formatMoney(subtotal);
-
   const itemsEl = document.getElementById('cart-items');
-  if (!state.cart.length) {
-    itemsEl.innerHTML = '<div class="empty-state">Your cart is empty.</div>';
-    return;
-  }
-
-  itemsEl.innerHTML = state.cart
-    .map(
-      (item) => `
-    <div class="cart-item">
-      <img src="${item.image_url}" alt="${item.name}" />
-      <div style="flex:1;">
-        <div style="font-weight:600; font-size:0.9rem;">${item.name}</div>
-        <div style="color:var(--text-muted); font-size:0.84rem;">${formatMoney(item.price)}</div>
+  itemsEl.innerHTML = state.cart.length
+    ? state.cart
+        .map(
+          (item) => `
+      <div class="cart-item">
+        <img src="${item.image_url}" alt="${item.name}" />
+        <div style="flex:1;">
+          <div style="font-weight:600; font-size:0.88rem;">${item.name}</div>
+          <div style="color:var(--text-muted); font-size:0.82rem;">${formatMoney(item.price)}</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <button class="pill" style="padding:4px 10px;" onclick="updateCartQty('${item.id}', -1)">-</button>
+          <span style="font-weight:600;">${item.qty}</span>
+          <button class="pill" style="padding:4px 10px;" onclick="updateCartQty('${item.id}', 1)">+</button>
+        </div>
       </div>
-      <div style="display:flex; align-items:center; gap:6px;">
-        <button class="pill" style="padding:4px 10px;" onclick="updateCartQty('${item.id}', -1)">-</button>
-        <span style="font-weight:600; min-width:20px; text-align:center;">${item.qty}</span>
-        <button class="pill" style="padding:4px 10px;" onclick="updateCartQty('${item.id}', 1)">+</button>
-      </div>
-    </div>
-  `
-    )
-    .join('');
+    `
+        )
+        .join('')
+    : '<div class="empty-state">Your cart is empty.</div>';
 }
 
-document.getElementById('open-cart-btn').addEventListener('click', () => {
-  document.getElementById('cart-drawer').classList.add('open');
-});
-
-document.getElementById('close-cart-btn').addEventListener('click', () => {
-  document.getElementById('cart-drawer').classList.remove('open');
-});
-
+document.getElementById('open-cart-btn').addEventListener('click', () => document.getElementById('cart-drawer').classList.add('open'));
+document.getElementById('close-cart-btn').addEventListener('click', () => document.getElementById('cart-drawer').classList.remove('open'));
 document.getElementById('checkout-btn').addEventListener('click', () => {
-  if (!state.cart.length) {
-    showToast('Your cart is empty');
-    return;
-  }
+  if (!state.cart.length) return showToast('Your cart is empty');
   state.cart = [];
   saveCart();
   document.getElementById('cart-drawer').classList.remove('open');
@@ -332,9 +295,22 @@ document.getElementById('product-modal').addEventListener('click', (e) => {
   if (e.target.id === 'product-modal') closeQuickView();
 });
 
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+});
+
 document.addEventListener('DOMContentLoaded', () => {
-  lucide.createIcons();
   renderCart();
   loadSections();
   loadCatalog();
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    },
+    { threshold: 0.12 }
+  );
+  document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 });

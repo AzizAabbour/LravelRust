@@ -88,7 +88,7 @@ body {
 
 .main-content {
   padding: 28px 36px;
-  max-width: 1320px;
+  width: 100%;
 }
 
 .topbar {

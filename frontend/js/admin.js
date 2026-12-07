@@ -7,7 +7,7 @@ const adminState = {
 };
 
 const formatMoney = (v) =>
-  `$${Number(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  `${Number(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} DH`;
 
 function showToast(msg) {
   const container = document.getElementById('toast-container');
