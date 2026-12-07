@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REDORA Admin Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/admin.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <!-- Login Gate -->
+  <div id="login-gate" class="login-gate" style="display:none;">
+    <div class="login-card">
+      <div class="brand" style="padding:0; margin-bottom:20px;">
+        <span class="brand-mark">R</span>
+        <span>REDORA Admin</span>
+      </div>
+      <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:20px;">
+        Sign in to manage products, inventory, and store analytics.
+      </p>
+      <form id="login-form" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" id="login-username" class="input" value="admin" required />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="login-password" class="input" placeholder="Enter admin password" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="justify-content:center;">Sign In</button>
+      </form>
+      <p style="margin-top:14px; font-size:0.8rem; color:var(--text-muted);">
+        Default credentials: <code>admin</code> / <code>redora-admin-2026</code>
+      </p>
+    </div>
+  </div>
+
+  <!-- Admin App -->
+  <div id="admin-app" class="admin-layout" style="display:none;">
+    <aside class="sidebar">
+      <a href="/" class="brand">
+        <span class="brand-mark">R</span>
+        <span>REDORA</span>
+      </a>
+      <nav class="nav-menu">
+        <button class="nav-item active"><i data-lucide="layout-dashboard"></i> Dashboard</button>
+        <a href="/" class="nav-item"><i data-lucide="store"></i> View Storefront</a>
+        <button class="nav-item" id="logout-btn"><i data-lucide="log-out"></i> Sign Out</button>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <div class="topbar">
+        <div>
+          <h1>Product &amp; Inventory Dashboard</h1>
+          <p>Manage your REDORA catalog, pricing, and stock levels</p>
+        </div>
+        <div style="display:flex; gap:10px;">
+          <a href="/" class="btn btn-outline">Storefront</a>
+          <button class="btn btn-primary" id="add-product-btn">
+            <i data-lucide="plus"></i> Add Product
+          </button>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total Products</div>
+          <div class="stat-value" id="stat-total-products">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Categories</div>
+          <div class="stat-value" id="stat-total-categories">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Inventory Value</div>
+          <div class="stat-value" id="stat-inventory-value">$0.00</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Low / Out of Stock</div>
+          <div class="stat-value" id="stat-low-stock" style="color:var(--red);">0</div>
+        </div>
+      </div>
+
+      <div class="dashboard-panels">
+        <div class="panel">
+          <h3>Category Distribution</h3>
+          <div id="category-chart"></div>
+        </div>
+        <div class="panel">
+          <h3>Low Stock Alerts</h3>
+          <div id="low-stock-list" style="display:flex; flex-direction:column; gap:10px; font-size:0.86rem;"></div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <input type="text" id="admin-search" class="input" placeholder="Search products..." style="min-width:260px;" />
+        <select id="admin-category-filter" class="select">
+          <option value="All">All Categories</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Discount</th>
+              <th>Stock</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="admin-table-body"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <!-- Create/Edit Product Modal -->
+  <div class="modal-overlay" id="product-form-modal">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2 id="form-modal-title">Add Product</h2>
+        <button class="btn btn-outline" onclick="closeFormModal()">Close</button>
+      </div>
+      <form id="product-form">
+        <input type="hidden" id="prod-id" />
+        <div class="form-grid">
+          <div class="form-group full">
+            <label>Product Name</label>
+            <input type="text" id="prod-name" class="input" required />
+          </div>
+          <div class="form-group full">
+            <label>Description</label>
+            <textarea id="prod-desc" required></textarea>
+          </div>
+          <div class="form-group">
+            <label>Price ($)</label>
+            <input type="number" step="0.01" min="0.01" id="prod-price" class="input" required />
+          </div>
+          <div class="form-group">
+            <label>Discount Price ($) (optional)</label>
+            <input type="number" step="0.01" min="0" id="prod-discount" class="input" />
+          </div>
+          <div class="form-group">
+            <label>Category</label>
+            <input type="text" id="prod-category" class="input" required />
+          </div>
+          <div class="form-group">
+            <label>Stock Quantity</label>
+            <input type="number" min="0" id="prod-stock" class="input" required />
+          </div>
+          <div class="form-group full">
+            <label>Image URL</label>
+            <input type="url" id="prod-image" class="input" required />
+          </div>
+          <div class="form-group">
+            <label style="display:flex; align-items:center; gap:8px; flex-direction:row;">
+              <input type="checkbox" id="prod-featured" /> Featured Product
+            </label>
+          </div>
+          <div class="form-group">
+            <label style="display:flex; align-items:center; gap:8px; flex-direction:row;">
+              <input type="checkbox" id="prod-bestseller" /> Best Seller
+            </label>
+          </div>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px;">
+          <button type="button" class="btn btn-outline" onclick="closeFormModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="modal-overlay" id="delete-modal">
+    <div class="modal" style="max-width:400px;">
+      <h3>Delete Product</h3>
+      <p style="color:var(--text-muted); margin:12px 0 20px; font-size:0.92rem;">
+        Are you sure you want to delete <strong id="delete-prod-name"></strong>? This action cannot be undone.
+      </p>
+      <div style="display:flex; justify-content:flex-end; gap:10px;">
+        <button class="btn btn-outline" onclick="closeDeleteModal()">Cancel</button>
+        <button class="btn btn-primary" id="confirm-delete-btn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
