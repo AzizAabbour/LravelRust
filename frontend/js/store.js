@@ -8,6 +8,8 @@ const state = {
   sort: 'newest',
   cart: JSON.parse(localStorage.getItem('redora_cart') || '[]'),
   productsCache: {},
+  heroSlides: [],
+  heroIndex: 0,
 };
 
 const formatMoney = (val) => `${Number(val).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} DH`;
@@ -103,6 +105,11 @@ async function loadSections() {
     document.getElementById('featured-grid').innerHTML = featured.items
       .map(renderFavoriteCard)
       .join('');
+
+    if (featured.items.length) {
+      state.heroSlides = featured.items;
+      renderHeroSlide(0);
+    }
 
     document.getElementById('offers-grid').innerHTML = offers.items
       .map(renderOfferMini)
@@ -294,6 +301,20 @@ document.getElementById('newsletter-form').addEventListener('submit', async (e) 
 document.getElementById('product-modal').addEventListener('click', (e) => {
   if (e.target.id === 'product-modal') closeQuickView();
 });
+
+function renderHeroSlide(idx) {
+  if (!state.heroSlides.length) return;
+  state.heroIndex = (idx + state.heroSlides.length) % state.heroSlides.length;
+  const p = state.heroSlides[state.heroIndex];
+  document.getElementById('hero-title').textContent = p.name.toUpperCase();
+  document.getElementById('hero-img').src = p.image_url;
+  document.getElementById('hero-price').textContent = formatMoney(p.discount_price ?? p.price);
+  document.getElementById('hero-desc').textContent = p.description;
+  document.getElementById('hero-add-btn').onclick = () => addToCart(p.id);
+}
+
+document.getElementById('hero-prev').addEventListener('click', () => renderHeroSlide(state.heroIndex - 1));
+document.getElementById('hero-next').addEventListener('click', () => renderHeroSlide(state.heroIndex + 1));
 
 window.addEventListener('scroll', () => {
   document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);

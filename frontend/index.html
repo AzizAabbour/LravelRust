@@ -44,17 +44,37 @@
   </header>
 
   <main>
-    <!-- Full-Bleed Editorial Hero -->
+    <!-- Pro Showcase Hero -->
     <section class="hero-editorial">
       <div class="hero-bg-glow"></div>
-      <div class="container hero-content">
-        <span class="hero-eyebrow animate-fade-up">REDORA 2026 COLLECTION</span>
-        <h1 class="animate-fade-up delay-1">The right fit<br />for the Occasion</h1>
-        <p class="animate-fade-up delay-2">
-          Dream of your perfect setup and we will have it ready at your front door. Literally.
-        </p>
-        <div class="hero-cta animate-fade-up delay-3">
-          <a href="#catalog" class="btn-pill-outline">Shop Now</a>
+      <button class="hero-arrow hero-arrow-left" id="hero-prev" title="Previous">
+        <svg width="20" height="20" viewBox="0 0 15 15" fill="none"><path d="M6.85355 3.14645C7.04882 3.34171 7.04882 3.65829 6.85355 3.85355L3.70711 7H12.5C12.7761 7 13 7.22386 13 7.5C13 7.77614 12.7761 8 12.5 8H3.70711L6.85355 11.1464C7.04882 11.3417 7.04882 11.6583 6.85355 11.8536C6.65829 12.0488 6.34171 12.0488 6.14645 11.8536L2.14645 7.85355C1.95118 7.65829 1.95118 7.34171 2.14645 7.14645L6.14645 3.14645C6.34171 2.95118 6.65829 2.95118 6.85355 3.14645Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"/></svg>
+      </button>
+      <button class="hero-arrow hero-arrow-right" id="hero-next" title="Next">
+        <svg width="20" height="20" viewBox="0 0 15 15" fill="none"><path d="M8.14645 3.14645C8.34171 2.95118 8.65829 2.95118 8.85355 3.14645L12.8536 7.14645C13.0488 7.34171 13.0488 7.65829 12.8536 7.85355L8.85355 11.8536C8.65829 12.0488 8.34171 12.0488 8.14645 11.8536C7.95118 11.6583 7.95118 11.3417 8.14645 11.1464L11.2929 8H2.5C2.22386 8 2 7.77614 2 7.5C2 7.22386 2.22386 7 2.5 7H11.2929L8.14645 3.85355C7.95118 3.65829 7.95118 3.34171 8.14645 3.14645Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"/></svg>
+      </button>
+
+      <div class="container hero-showcase">
+        <div class="hero-stage">
+          <h1 class="hero-display-text" id="hero-title">VELOCE CARBON</h1>
+          <img
+            id="hero-img"
+            class="hero-floating-img"
+            src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80"
+            alt="REDORA Featured Product"
+          />
+        </div>
+
+        <div class="hero-bottom-bar">
+          <div class="hero-meta">
+            <div class="hero-price" id="hero-price">159.00 DH</div>
+            <p class="hero-desc" id="hero-desc">
+              Ultralight road running shoes engineered with a carbon-fiber propulsion plate and breathable mesh.
+            </p>
+          </div>
+          <button class="hero-add-btn" id="hero-add-btn">
+            ADD TO CART <span class="hero-add-bar">|</span>
+          </button>
         </div>
       </div>
     </section>
